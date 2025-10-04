@@ -37,26 +37,33 @@ public class OrderPage {
     public By getOrderAboutUserLabel() {
         return orderAboutUserLabel;
     }
+
     public By getOrderRentalPeriodValue(String value) {
         return By.xpath(".//div[text() = '"+ value +"']");
     }
+
     public void setOrderUserName(String userName) {
         driver.findElement(orderUserNameField).sendKeys(userName);
     }
+
     public void setOrderUserSurname(String userSurname) {
         driver.findElement(orderUserSurnameField).sendKeys(userSurname);
     }
+
     public void setOrderAddress(String address) {
         driver.findElement(orderAddressField).sendKeys(address);
     }
+
     public void setOrderSubwayStation(String subwayStation) {
         driver.findElement(orderSubwayStationField).sendKeys(Keys.ARROW_DOWN);
         driver.findElement(orderSubwayStationField).sendKeys(subwayStation);
         driver.findElement(orderSubwayStationField).sendKeys(Keys.ENTER);
     }
+
     public void setOrderPhone(String phone) {
         driver.findElement(orderUserPhoneField).sendKeys(phone);
     }
+
     public void clickMoveToRentingInfoInOrderButton() {
         driver.findElement(orderMoveToRentingInfoButton).click();
     }
@@ -65,21 +72,26 @@ public class OrderPage {
     public By getOrderAboutRentingLabel() {
         return orderAboutRentingLabel;
     }
+
     public void setOrderStartDate(String startDate) {
         driver.findElement(orderRentalStartDateField).sendKeys(Keys.ARROW_DOWN);
         driver.findElement(orderRentalStartDateField).sendKeys(startDate);
         driver.findElement(orderRentalStartDateField).sendKeys(Keys.ENTER);
     }
+
     public void setOrderRentalPeriod(String value) {
         driver.findElement(orderRentalPeriodField).click();
         driver.findElement(getOrderRentalPeriodValue(value)).click();
     }
+
     public void setOrderScooterColor(String scooterColor) {
         driver.findElement(orderScooterColorField).sendKeys(scooterColor);
     }
+
     public void setOrderComment(String comment) {
         driver.findElement(orderCommentField).sendKeys(comment);
     }
+
     public void clickMoveToConfirmationOrderButton() {
         driver.findElement(orderMoveToConfirmOrderButton).click();
     }
@@ -88,6 +100,7 @@ public class OrderPage {
     public By getOrderConfirmationLabel() {
         return orderConfirmationLabel;
     }
+
     public void clickOrderConfirmationButton() {
         driver.findElement(orderConfirmationButton).click();
     }

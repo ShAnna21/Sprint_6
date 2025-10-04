@@ -40,6 +40,7 @@ public class FaqAccordionTest {
     public void startUp() {
         WebDriverManager.chromedriver().setup();
     }
+
     @Test
     public void checkAccordionExpand() {
         driver = new ChromeDriver();
@@ -58,6 +59,7 @@ public class FaqAccordionTest {
         String textActual = objMainPage.getFaqAccordionItemPanelText().getText();
         Assertions.assertEquals(textActual, faqAccordionItemTextExpected);
     }
+
     @AfterEach
     public void teardown(){
         driver.quit();

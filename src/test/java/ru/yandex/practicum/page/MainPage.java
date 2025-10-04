@@ -10,7 +10,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-
 public class MainPage {
 
     private final WebDriver driver;
@@ -32,10 +31,12 @@ public class MainPage {
     public  MainPage(WebDriver driver){
         this.driver = driver;
     }
+
     //Метод кликает по cookie
     public void clickCookieAcceptButton(){
         driver.findElement(cookieAcceptButton).click();
     }
+
     //Метод кликает по полям блока "Вопросы о важном"
     public  void  clickFaqAccordionItemHeading(){
         WebElement element = driver.findElement(faqAccordionItemHeading);
@@ -43,10 +44,12 @@ public class MainPage {
         new WebDriverWait(driver, Duration.ofSeconds(3)).until(ExpectedConditions.elementToBeClickable(faqAccordionItemHeading));
         new Actions(driver).moveToElement(element).click().perform();
     }
+
     //Метод ищет элемент вопроса
     public WebElement getFaqAccordionItemPanel() {
         return driver.findElement(faqAccordionItemPanel);
     }
+
     //метод ищет ответ на вопрос
     public WebElement getFaqAccordionItemPanelText() {
         return driver.findElement(faqAccordionItemPanelText);
@@ -58,6 +61,7 @@ public class MainPage {
                 .until(ExpectedConditions.visibilityOfElementLocated(moveToOrderUpperButton));
         driver.findElement(moveToOrderUpperButton).click();
     }
+
     //метод кликает по кнопке Заказать внизу страницы
     public void clickOrderDownButton() {
         WebElement element = driver.findElement(moveToOrderDownButton);

@@ -32,6 +32,7 @@ public class OrderTest {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
     }
+
     @ParameterizedTest
     @MethodSource("getInputData")
     public void checkPlacingOrder(int orderButtonPlace, String userName, String userSurname, String address, String subwayStation, String userPhone, String rentalStartDate, String rentalPeriod, String scooterColor, String comment) {
@@ -65,6 +66,7 @@ public class OrderTest {
         new WebDriverWait(driver, Duration.ofSeconds(1))
                 .until(ExpectedConditions.visibilityOfElementLocated(objOrderPage.getOrderConfirmedLabel()));
     }
+
     @AfterEach
     public void teardown() {
         driver.quit();
