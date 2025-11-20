@@ -105,11 +105,6 @@ public class OrderPage {
         driver.findElement(orderConfirmationButton).click();
     }
 
-    //Метод подтверждения заказа
-    public By getOrderConfirmedLabel() {
-        return orderOrderConfirmedLabel;
-    }
-
     //Метод по вводу данных
     public void addUserInfoInOrder(String userName, String userSurname, String address, String subwayStation, String phone) {
         setOrderUserName(userName);
@@ -126,5 +121,9 @@ public class OrderPage {
         setOrderScooterColor(scooterColor);
         setOrderComment(comment);
         clickMoveToConfirmationOrderButton();
+    }
+
+    public boolean isOrderConfirmed(){
+        return driver.findElement(orderOrderConfirmedLabel).isDisplayed();
     }
 }

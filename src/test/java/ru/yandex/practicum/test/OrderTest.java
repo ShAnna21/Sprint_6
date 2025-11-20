@@ -15,6 +15,8 @@ import ru.yandex.practicum.page.OrderPage;
 import java.time.Duration;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 public class OrderTest {
 
@@ -36,9 +38,10 @@ public class OrderTest {
     @ParameterizedTest
     @MethodSource("getInputData")
     public void checkPlacingOrder(int orderButtonPlace, String userName, String userSurname, String address, String subwayStation, String userPhone, String rentalStartDate, String rentalPeriod, String scooterColor, String comment) {
-        driver.get("https://qa-scooter.praktikum-services.ru/");
 
         MainPage objMainPage = new MainPage(driver);
+        objMainPage.open();
+
         OrderPage objOrderPage = new OrderPage(driver);
 
         switch (orderButtonPlace) {
@@ -62,9 +65,8 @@ public class OrderTest {
         new WebDriverWait(driver, Duration.ofSeconds(1))
                 .until(ExpectedConditions.visibilityOfElementLocated(objOrderPage.getOrderConfirmationLabel()));
         objOrderPage.clickOrderConfirmationButton();
+        assertTrue(objOrderPage.isOrderConfirmed(), "Заказ должен быть подтвержден");
 
-        new WebDriverWait(driver, Duration.ofSeconds(1))
-                .until(ExpectedConditions.visibilityOfElementLocated(objOrderPage.getOrderConfirmedLabel()));
     }
 
     @AfterEach
